@@ -1,0 +1,41 @@
+name: NovaBank - Docker QA
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  docker-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Docker environment
+        run: |
+          docker version
+          docker compose version
+
+      - name: Build architecture E image
+        run: |
+          docker build --load -t novabank-dq:ci - < docker/dq-v2/Dockerfile
+
+      - name: Inspect Python version
+        run: docker run --rm novabank-dq:ci python --version
+
+      - name: Run isolated QA tests
+        run: |
+          docker run --rm --network none \
+            --mount "type=bind,source=${GITHUB_WORKSPACE}/src/python,target=/app/src/python,readonly" \
+            --mount "type=bind,source=${GITHUB_WORKSPACE}/tests,target=/app/tests,readonly" \
+            --mount "type=bind,source=${GITHUB_WORKSPACE}/qa_ci,target=/app/qa_ci,readonly" \
+            novabank-dq:ci \
+            python -B qa_ci/run_strict.py historique

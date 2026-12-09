@@ -1,0 +1,38 @@
+{
+  "historique": {
+    "directory": "tests",
+    "count": 20,
+    "ids": [
+      "test_dq_exports_paiements.TestExports.test_dq05_reconciliation",
+      "test_dq_exports_paiements.TestExports.test_dq06_finances_et_zero",
+      "test_dq_exports_paiements.TestExports.test_refus_echec",
+      "test_dq_exports_paiements.TestExports.test_runs_distincts",
+      "test_dq_paiements.TestGrainEcheances.test_invariance_ordre",
+      "test_dq_paiements.TestGrainEcheances.test_meme_date_ne_signifie_pas_doublon",
+      "test_dq_paiements.TestGrainEcheances.test_montant_prevu_divergent",
+      "test_dq_paiements.TestGrainEcheances.test_paiement_fractionne",
+      "test_dq_paiements.TestGrainEcheances.test_paiement_incomplet_non_assimile_a_zero",
+      "test_dq_paiements.TestGrainEcheances.test_repetition_exacte_exclue_des_finances",
+      "test_dq_paiements.TestGrainEcheances.test_versions_distinctes",
+      "test_dq_paiements.TestProfilPaiements.test_champs_vides_et_valeur_invalide",
+      "test_dq_paiements.TestProfilPaiements.test_dates_relatives",
+      "test_dq_paiements.TestProfilPaiements.test_zero_distinct_absence",
+      "test_profilage_portable.TestProfil.test_absences_et_zero",
+      "test_profilage_portable.TestProfil.test_colonne_dupliquee",
+      "test_profilage_portable.TestProfil.test_csv_avec_virgule_et_saut",
+      "test_profilage_portable.TestProfil.test_largeur",
+      "test_profilage_portable.TestProfil.test_reference",
+      "test_profilage_portable.TestProfil.test_reference_dupliquee"
+    ]
+  },
+  "contrat_dq06": {
+    "directory": "qa/dq06",
+    "count": 4,
+    "ids": [
+      "test_contract.TestDQ06Contract.test_publication_shape_and_independent_oracle",
+      "test_typing_policy.TestTypingPolicy.test_amount_domain",
+      "test_typing_policy.TestTypingPolicy.test_bounded_keys",
+      "test_typing_policy.TestTypingPolicy.test_transport_with_and_without_bom"
+    ]
+  }
+}

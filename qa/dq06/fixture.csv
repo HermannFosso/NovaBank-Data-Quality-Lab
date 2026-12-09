@@ -1,0 +1,17 @@
+case,SK_ID_PREV,NUM_INSTALMENT_VERSION,NUM_INSTALMENT_NUMBER,SK_ID_CURR,DAYS_INSTALMENT,AMT_INSTALMENT,DAYS_ENTRY_PAYMENT,AMT_PAYMENT
+fractionne,65,1,1,1,-3,100,-5,40
+fractionne,65,1,1,1,-3,100,-3,60
+version_zero,65,2,1,1,0,0,0,0
+repetition,129,1,1,2,-1,10,-1,10
+repetition,129,1,1,2,-1,10,-1,10
+prevu_divergent,66,1,1,3,-1,100,-1,20
+prevu_divergent,66,1,1,3,-1,101,-1,30
+paiement_incomplet,67,1,1,4,-1,10,,
+decimal,68,1,1,5,-2,0.3,-2,0.1
+decimal,68,1,1,5,-2,0.3,-1,0.2
+cle_invalide,INVALID,1,1,6,-1,10,-1,10
+client_absent,70,1,1,,0,0,0,0
+paiement_inferieur,71,1,1,8,-1,10,-1,8
+paiement_superieur,72,1,1,9,-1,10,-1,12
+ecriture_decimale,73,1,1,10,-1,100,-1,50
+ecriture_decimale,73,1,1,10,-1,100.0,-1,50

@@ -1,0 +1,30 @@
+# Chemins locaux et secrets
+/config/paths.local.json
+.env
+.env.*
+!.env.example
+
+# Données de travail et sources (ne pas publier)
+/data/raw/
+/data/work/
+/data/outputs/
+/data/restricted_samples/
+/logs/
+
+# PBIX peut embarquer les données ; contrôle juridique préalable
+/reports/powerbi/*.pbix
+/reports/figures/private/
+
+# Fichiers Python / environnements
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
