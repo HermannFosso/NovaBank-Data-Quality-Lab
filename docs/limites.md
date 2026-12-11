@@ -1,15 +1,14 @@
 # Limites et feuille de route
 
-| Domaine | Point ouvert ou perspective |
-|---|---|
-| Incidents et anomalies | Conserver le FAIL strict ML A1. Attribuer les populations de l'écart Isolation Forest 456/439. |
-| Méthode | Vérifier l'identité des snapshots par manifestes et convenir de la règle DQ04 absent/zéro. |
-| Périmètre | Solder les rapprochements EXT et documenter la recette Desktop du candidat Power BI. |
-| Extensions fonctionnelles | Élargir les contrats de qualité et usages 360° sur des populations autorisées. |
-| Extensions techniques | Étudier Kafka, Spark Structured Streaming, Lambda/Kappa et une reconstruction autonome. |
-| Industrialisation | Recetter CI sur le SHA livré et tester versionnement, exploitation et reprise. |
-| Gouvernance | Décider droits, responsabilités, seuils, traitement des écarts et conservation des preuves. |
-| Benchmark | Définir un contrat et un snapshot commun avant toute comparaison de calcul, ressources et coût. |
-| Appropriation | Enrichir les exercices synthétiques et les critères d'acceptation pour les opérateurs. |
+| Domaine | Point ouvert |
+| --- | --- |
+| Machine Learning | A1 strict E FAIL. La provenance de l’écart historique d’effectif en Isolation Forest entre lots reste ouverte. Une atypie appelle une investigation. |
+| Comparaison | Vérifier l’identité des snapshots par manifestes, documenter absent/zéro sur DQ04 et solder les rapprochements EXT. Les comparaisons directes et historiques ont des périmètres distincts. |
+| Performance | Établir un contrat, un snapshot, des fenêtres de mesure et des ressources comparables. Les chronos observés restent descriptifs. |
+| Reproductibilité | Les FULL E et F exigent des références préparées. Documenter la reprise et l’autonomie sur des cas autorisés. |
+| Power BI | FIX privé, huit pages et recette Desktop ciblée déclarée PASS avec réserves. Recette exhaustive, recalcul et actualisation générale hors périmètre. Lisibilité, indicateurs et navigation à améliorer. |
+| CI | Quatre workflows vérifiés au SHA AJC. Recetter chaque nouvelle version documentaire ou technique sur son SHA. Les alertes Java/Node.js et l’épinglage restent au backlog. |
+| Gouvernance | Décider règles, seuils, responsabilités et recontrôles avec le métier. Améliorer traçabilité et conservation des preuves. |
+| Industrialisation | Approfondir sécurité, résilience et coûts. Kafka, Spark Structured Streaming, Lambda/Kappa et reconstruction autonome restent des perspectives. |
 
-Les anomalies de données documentent des signaux à qualifier. Une interprétation métier demande son propre contrôle.
+[Recette du SHA AJC](release-v1.0.0-ajc.md) · [Exemple de qualification](gouvernance.md)

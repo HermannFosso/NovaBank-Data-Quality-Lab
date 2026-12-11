@@ -6,6 +6,7 @@ from collections import Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from dq_exports_paiements import export_dq05
+from references_historiques import arguments_reference
 
 COLONNES = ('AMT_PAYMENT', 'DAYS_ENTRY_PAYMENT', 'AMT_INSTALMENT', 'DAYS_INSTALMENT')
 ETATS = ('Absent', 'Invalide', 'Negatif', 'Zero', 'Positif')
@@ -87,6 +88,7 @@ def tests_synthetiques():
 
 
 def main():
+    _, reference = arguments_reference('DQ05 - Qualite des paiements', 'paiements')
     debut = time.perf_counter()
     tests = tests_synthetiques()
     if not all(tests.values()):
@@ -116,9 +118,9 @@ def main():
     for s in ('Avant echeance', 'Jour echeance', 'Apres echeance', 'Non comparable'):
         print(f'  {s}: {dates[s]}')
     tests.update({
-        'Effectif historique': n == 13605401,
-        'Reference AMT_PAYMENT absent': etats['AMT_PAYMENT']['Absent'] == 2905,
-        'Reference DAYS_ENTRY_PAYMENT absent': etats['DAYS_ENTRY_PAYMENT']['Absent'] == 2905,
+        'Effectif historique': n == reference['lignes'],
+        'Reference AMT_PAYMENT absent': etats['AMT_PAYMENT']['Absent'] == reference['absents_amt_payment'],
+        'Reference DAYS_ENTRY_PAYMENT absent': etats['DAYS_ENTRY_PAYMENT']['Absent'] == reference['absents_days_entry_payment'],
         'Reconciliation profils': all(sum(c.values()) == n for c in etats.values()),
         'Reconciliation masques': sum(masques.values()) == n,
         'Marges masques': (masques[True, True] + masques[True, False] == etats['AMT_PAYMENT']['Absent']

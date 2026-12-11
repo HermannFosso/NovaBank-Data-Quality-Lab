@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'src/python'))
-from profilage_completude_122_portable import profil, comparer, COLONNES
+from profilage_completude_portable import profil, comparer, COLONNES
 
 class TestProfil(unittest.TestCase):
     def setUp(self):

@@ -5,6 +5,8 @@ from datetime import datetime
 from pathlib import Path
 from uuid import uuid4
 
+from references_historiques import arguments_reference
+
 PROJET = Path(__file__).resolve().parents[2]
 COLONNES = ['Colonne', 'Nb_lignes', 'Nb_manquants', 'Pct_manquants']
 
@@ -49,14 +51,15 @@ def comparer(total, compteurs, reference):
 
 
 def main():
+    args, dimensions = arguments_reference('DQ02 - Profilage de completude', 'dq02')
     config = json.loads((PROJET/'config/paths.local.json').read_text(encoding='utf-8-sig'))
     source = Path(config['home_credit_raw_dir'])/'application_train.csv'
     sorties = PROJET/'data/outputs'
-    reference = sorties/'DQ-02_122_colonnes.csv'
     total, compteurs = profil(source)
-    if total != 307511 or len(compteurs) != 122:
-        raise ValueError(f'Perimetre inattendu : {total} lignes, {len(compteurs)} colonnes')
-    ecarts = comparer(total, compteurs, reference)
+    colonnes = len(compteurs)
+    if total != dimensions['lignes'] or colonnes != dimensions['colonnes']:
+        raise ValueError(f'Perimetre inattendu : {total} lignes, {colonnes} colonnes')
+    ecarts = comparer(total, compteurs, args.csv_reference_dq02)
     if ecarts:
         for n, attendu, observe in ecarts:
             print(f'ECART {n}: attendu={attendu}, observe={observe}')
@@ -64,14 +67,15 @@ def main():
     run = datetime.now().strftime('%Y%m%d_%H%M%S_%f')+'_'+uuid4().hex[:8]
     dest = sorties/'socle_portable'/run
     dest.mkdir(parents=True, exist_ok=False)
-    with (dest/'DQ-02_122_colonnes.csv').open('x',encoding='utf-8-sig',newline='') as f:
+    with (dest/f'DQ-02_{colonnes}_colonnes.csv').open('x',encoding='utf-8-sig',newline='') as f:
         w = csv.writer(f,delimiter=';'); w.writerow(COLONNES)
         for n,m in compteurs.items():
             w.writerow([n,total,m,round(100*m/total,4)])
     print('D4.5.3 - PROFILAGE PORTABLE')
-    print('Lignes :',total,'| Colonnes :',len(compteurs))
-    print('Concordance des effectifs : 122/122')
-    print('AMT_GOODS_PRICE absent :',compteurs['AMT_GOODS_PRICE'])
+    print('Lignes :',total,'| Colonnes :',colonnes)
+    print(f'Concordance des effectifs : {colonnes}/{colonnes}')
+    if 'AMT_GOODS_PRICE' in compteurs:
+        print('AMT_GOODS_PRICE absent :',compteurs['AMT_GOODS_PRICE'])
     print('Candidat :',dest)
     print('VERDICT : PASS - REFERENCE HISTORIQUE NON MODIFIEE')
 

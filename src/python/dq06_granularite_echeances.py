@@ -12,6 +12,7 @@ from contextlib import ExitStack
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from dq_exports_paiements import export_dq06
+from references_historiques import arguments_reference
 
 COLS = ('SK_ID_PREV', 'NUM_INSTALMENT_VERSION', 'NUM_INSTALMENT_NUMBER',
         'SK_ID_CURR', 'DAYS_INSTALMENT', 'AMT_INSTALMENT',
@@ -117,6 +118,7 @@ def synthetique():
 
 
 def main():
+    _, reference = arguments_reference('DQ06 - Grain des echeances', 'paiements')
     debut=time.perf_counter()
     tests=synthetique()
     if not all(tests.values()):
@@ -174,7 +176,7 @@ def main():
     for nom in ('prevu_somme_lignes','prevu_une_fois_par_groupe','paiements_enregistres'):
         print(nom,':',format(finances[nom],'f'))
     tests.update({
-        'Effectif source':n==13605401,
+        'Effectif source':n==reference['lignes'],
         'Reconciliation lignes':c['lignes_groupees']+rejet==n,
         'Reconciliation groupes':sum(tailles.values())==c['groupes'],
         'Reconciliation multiplicites':sum(k*v for k,v in tailles.items())==c['lignes_groupees'],

@@ -1,5 +1,7 @@
 # Chemins locaux et secrets
 /config/paths.local.json
+/config/references_historiques.local.json
+/config/reference_dq02.local.csv
 .env
 .env.*
 !.env.example
